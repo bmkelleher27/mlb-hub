@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0e14;
+  --surface: #11161f;
+  --surface-raised: #161c28;
+  --border: #232b3a;
+  --outline: #3d4a61;
+  --foreground: #e7ecf3;
+  --muted: #8b96a8;
+  --accent-live: #ef4444;
+  --accent-base: #facc15;
+  --accent-ball: #38bdf8;
+  --accent-strike: #f87171;
+  --accent-contact: #4ade80;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-outline: var(--outline);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent-live: var(--accent-live);
+  --color-accent-base: var(--accent-base);
+  --color-accent-ball: var(--accent-ball);
+  --color-accent-strike: var(--accent-strike);
+  --color-accent-contact: var(--accent-contact);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@keyframes score-flash {
+  0% {
+    background-color: rgba(250, 204, 21, 0.45);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.score-flash {
+  animation: score-flash 1.6s ease-out;
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.live-dot {
+  animation: live-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes ticker-in {
+  0% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ticker-in {
+  animation: ticker-in 0.3s ease-out;
+}
